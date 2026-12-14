@@ -155,6 +155,11 @@ def benchmark(settings: Settings, make_layer: Callable[[str], ContextLayer], rea
             setup = mk.bootstrap(world)
             rows_m = run_arm("meko", mk, world, inputs, scale, progress)
             desc = layer.describe()
+            sl = getattr(layer, "selflearning_status", lambda: None)()
+            if isinstance(sl, dict) and sl.get("quality"):
+                desc["selflearning"] = {"quality": sl.get("quality"), "open_fixes": [t.get("title") for t in sl.get("todos", []) if t.get("state") == "todo" and t.get("group") == "improve"]}
+            if getattr(layer, "kind", "") == "cloud":
+                desc["tool_calls"] = dict(getattr(getattr(layer, "client", None), "tool_calls", {}))
         finally:
             if cleanup and hasattr(layer, "delete_datapack") and layer.kind == "local":
                 try:

@@ -70,6 +70,14 @@ def cmd_demo(args) -> int:
     print(r["message"])
     r2 = sess.explain(ex["weight_question"].replace(ex["weight_question"].split()[0], "Zoe", 1))
     print("second asker, reused:", r2["reused"], "| tokens in:", r2["tokens_in"])
+    sl = getattr(sess.layer, "selflearning_status", lambda: None)()
+    if sl:
+        _hr("7. Meko Self-learning (Cloud): how well did this datapack answer the agents' searches?")
+        q = sl.get("quality", {})
+        print(f"search quality: {q.get('pct')}% of {q.get('searches')} searches found a strong match ({q.get('high')} high)")
+        for t in sl.get("todos", []):
+            if t.get("state") == "todo" and t.get("group") == "improve":
+                print("  to-do:", t.get("title"), "-", [e.get("label") for e in t.get("examples", [])][:3])
     m = getattr(sess.layer, "metrics", lambda: None)()
     if m:
         print("\nMeko datapack metrics (its own numbers):", json.dumps(m)[:400])
@@ -94,11 +102,12 @@ def cmd_bench(args) -> int:
     if args.save:
         os.makedirs(RESULTS_DIR, exist_ok=True)
         slim = {k: v for k, v in res.items() if k != "rows"}
-        with open(os.path.join(RESULTS_DIR, "benchmark-latest.json"), "w") as fh:
+        tag = "cloud" if res["backend"].get("kind") == "cloud" else "latest"
+        with open(os.path.join(RESULTS_DIR, f"benchmark-{tag}.json"), "w") as fh:
             json.dump(slim, fh, indent=1)
-        with open(os.path.join(RESULTS_DIR, "benchmark-rows.json"), "w") as fh:
+        with open(os.path.join(RESULTS_DIR, f"benchmark-{tag}-rows.json" if tag == "cloud" else "benchmark-rows.json"), "w") as fh:
             json.dump(res["rows"], fh)
-        with open(os.path.join(RESULTS_DIR, "benchmark-latest.md"), "w") as fh:
+        with open(os.path.join(RESULTS_DIR, f"benchmark-{tag}.md"), "w") as fh:
             fh.write(md)
         print("saved to", RESULTS_DIR)
     return 0

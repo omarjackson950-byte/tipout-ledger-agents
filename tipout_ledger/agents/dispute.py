@@ -116,12 +116,14 @@ class DisputeExplainerAgent(Agent):
     def _weight(self, question: str, name: str, role: str, u: Usage) -> DisputeResult:
         tag = f"EXPLAIN policy-{role} all: "
         # Semantic memory lookup: has any agent already explained this change to anyone?
-        prior = self.recall([Query(f"EXPLAIN policy-{role} {role} weight change", "memory", limit=3)], u)
+        # Exact lookup in a per-role case file (semantic search proved eventually-consistent on Meko Cloud).
+        cw = f"WEIGHT-{role}"
+        prior = self.recall([Query(f"EXPLAIN policy-{role} {role} weight change", "memory", limit=3, case=cw)], u)
         for l in prior.lines:
             if l.startswith(tag):
                 text = self.think(prior.lines, question, f"{name}, " + l[len(tag):], u)
                 self.tracer.emit(self.name, "decision", reused=True)
-                self.finish(question, text, f"Found the saved {role} weight explanation in shared memory; reused it for {name}.", ["search earlier explanations", "reuse"], u)
+                self.finish(question, text, f"Found the saved {role} weight explanation in shared memory; reused it for {name}.", ["open weight case file", "reuse"], u, case=cw)
                 return DisputeResult(True, text, reused=True, usage=u)
         rec = self.recall([Query(f"POLICY ruling {role} weight change effective reason", "knowledge_base", limit=7)], u)
         policies = sorted((p for p in (parse_policy_line(l) for l in rec.lines) if p), key=lambda p: p.effective)
@@ -140,8 +142,8 @@ class DisputeExplainerAgent(Agent):
         generic = (f"the {role} weight changed on {cur.effective}. Change: {role} weight {prev.weights[role]} to {cur.weights[role]} "
                    f"(policy {cur.id}, ruling {cur.ruling}). Reason: {cur.reason}." + (f" Ruling text: {r.text}" if r else ""))
         text = self.think(rec.lines, question, f"{name}, {generic}", u)
-        self.mem.write(self.name, explain_line(f"policy-{role}", "all", generic))
+        self.mem.write(self.name, explain_line(f"policy-{role}", "all", generic), case=cw)
         self.tracer.emit(self.name, "write", what="EXPLAIN")
         self.tracer.emit(self.name, "decision", policy=cur.id, ruling=cur.ruling)
-        self.finish(question, text, f"Compared consecutive policies from shared knowledge; {cur.id} is the first where {role} differs. Saved the explanation so the next asker gets it without a search of the rulings.", ["search earlier explanations", "search policies", "compare weights", "explain", "save explanation"], u)
+        self.finish(question, text, f"Compared consecutive policies from shared knowledge; {cur.id} is the first where {role} differs. Saved the explanation so the next asker gets it without a search of the rulings.", ["open weight case file", "search policies", "compare weights", "explain", "save explanation"], u, case=cw)
         return DisputeResult(True, text, usage=u)

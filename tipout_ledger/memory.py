@@ -51,6 +51,9 @@ class MemoryBackend(ABC):
     def record_turn(self, agent: str, user_input: str, output: str, reasoning: str, plan: list[str], case: str = "") -> None:
         pass
 
+    def report_usage(self, agent: str, name: str, in_tokens: int, out_tokens: int, model: str) -> None:
+        pass
+
 
 class MekoMemory(MemoryBackend):
     name = "meko"
@@ -98,6 +101,11 @@ class MekoMemory(MemoryBackend):
 
     def put_artifact(self, agent: str, filename: str, data: bytes, content_type: str) -> str:
         return self.layer.put_artifact(agent, filename, data, content_type)
+
+    def report_usage(self, agent: str, name: str, in_tokens: int, out_tokens: int, model: str) -> None:
+        """Tell Meko (Cloud) what this agent task cost, so its Observe screen shows token use per agent."""
+        if getattr(self.layer, "kind", "") == "cloud":
+            self.layer.report_tokens(agent, name, in_tokens, out_tokens, model)
 
     def record_turn(self, agent: str, user_input: str, output: str, reasoning: str, plan: list[str], case: str = "") -> None:
         if case:

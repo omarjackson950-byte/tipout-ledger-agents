@@ -1,6 +1,6 @@
 # TipOut Ledger Agents: design for ContextCon
 
-Status: built and running on local open-source Meko; Meko Cloud not yet connected. Prepared Dec 14, 2026 (ET).
+Status: built; runs on local open-source Meko and on Meko Cloud (free plan), verified Dec 14, 2026 (ET). See README for the verified Cloud feature table and benchmark numbers.
 
 ## 1. What the rules require (read from the two ContextCon pages)
 
@@ -39,7 +39,7 @@ Restaurant tip pools are disputed constantly, and an honest answer needs facts s
 | Knowledge base + `context_search` | policy/ruling lookup (two-hop: find the policy id, then fetch it), handbook doc | hybrid search with Meko's relevance bands used for confidence |
 | Artifacts | payout sheet by content hash | pool-calc writes, dispute explainer fetches by hash |
 | Decision traces | each turn's input, output, reasoning and plan | the UI's "why the agent did that" panel mirrors it |
-| Self-learning, `track_token_usage` | gap loop and token accounting | Cloud-only; wired, **unverified** until a Cloud key exists |
+| Self-learning, `track_token_usage` | Meko's own read-out of weak searches; per-task token accounting | Cloud; verified Dec 14 |
 
 Best shared-memory award angles: cross-agent provenance ("written by shift-log, read by dispute-explainer"), a promoted policy layer, case files, and never solving the same dispute twice (second asker is answered from the first's explanation).
 
@@ -49,7 +49,7 @@ Semantic search over hundreds of near-identical ledger lines is ~85% recall on e
 
 ## 5. Benchmark method (rubric: tech 20, Meko use 30)
 
-Same agents, same inputs, two arms: whole-notebook context vs Meko recall. 20 runs per arm per scale (30, 60, 120, 240 shifts); each run = 1 ingest + 1 split + 2-4 disputes. Tokens = chars/4 of the prompt that would be sent; quality = required facts present vs generator truth; latency and search counts recorded. Reported honestly: baseline is naive, quality is not always 1.0 for Meko, tokens are estimates, the run used local Meko. Result: 92.5% to 97.9% fewer tokens (13x to 48x), quality 0.978 to 1.000. Files: `results/benchmark-*.{md,json}`.
+Same agents, same inputs, two arms: whole-notebook context vs Meko recall. 20 runs per arm per scale (30, 60, 120, 240 shifts); each run = 1 ingest + 1 split + 2-4 disputes. Tokens = chars/4 of the prompt that would be sent; quality = required facts present vs generator truth; latency and search counts recorded. Reported honestly: baseline is naive, quality is not always 1.0 for Meko, tokens are estimates, the run used local Meko. Result (local, 30-240 shifts): about 93% to 98% fewer tokens (13x to 47x), quality 0.995 to 1.000. Cloud (60 shifts, 12 runs): 93.4% fewer tokens (15.2x), quality 1.000, but about 14 s per task of latency. Files: `results/benchmark-*.{md,json}`.
 
 ## 6. Demo flow (under 5 min, screen recording; Omar need not appear)
 
@@ -69,7 +69,7 @@ Run `python -m tipout_ledger serve` and use the UI, with the Meko portal on a se
 
 ## 7. Scoring checklist
 
-- [x] Meko use (30): conversations, memory, promote, KB, artifacts, traces, search bands, datapack metrics, cross-agent provenance; verified on real local Meko. [ ] Cloud-only paths verified.
+- [x] Meko use (30): conversations, memory, promote, KB, artifacts, traces, search bands, datapack metrics, cross-agent provenance; verified on real local Meko. [x] Cloud-only paths verified (KB upload, track_token_usage, selflearning, promote, case files).
 - [x] Impact (25): real dispute workflow, extends TipOut; no fabricated users or metrics.
 - [x] Tech (20): interface + mock, 20 tests (live-Meko tests included), benchmark harness, stdlib-only, no secrets in code.
 - [x] Innovation (15): case-file pattern for exact recall, never-solve-twice, gap loop, honest benchmark with failures.

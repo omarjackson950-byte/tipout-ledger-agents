@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-14 14:05:24 EST",
+ "generated_at": "2026-12-14 15:17:51 EST",
  "seed": 7,
  "runs_per_arm": 20,
  "scales": [
@@ -7,7 +7,7 @@
    "ledger_shifts": 30,
    "setup": {
     "memories_written": 96,
-    "seconds": 3.41
+    "seconds": 3.16
    },
    "summary": {
     "baseline": {
@@ -36,7 +36,7 @@
       "dispute-amount": {
        "n": 40,
        "mean_in_tokens": 7600.2,
-       "mean_latency_ms": 0.03,
+       "mean_latency_ms": 0.04,
        "quality": 1.0
       },
       "dispute-repeat": {
@@ -48,13 +48,13 @@
       "dispute-weight": {
        "n": 5,
        "mean_in_tokens": 8303,
-       "mean_latency_ms": 0.04,
+       "mean_latency_ms": 0.03,
        "quality": 1.0
       },
       "ingest": {
        "n": 20,
        "mean_in_tokens": 7356.2,
-       "mean_latency_ms": 0.02,
+       "mean_latency_ms": 0.03,
        "quality": 1.0
       }
      }
@@ -62,55 +62,55 @@
     "meko": {
      "runs": 20,
      "tasks": 91,
-     "total_in_tokens": 41194,
-     "total_out_tokens": 7835,
-     "total_tokens": 49029,
-     "tokens_per_run_mean": 2451.4,
-     "tokens_per_run_min": 2080,
-     "tokens_per_run_max": 3462,
-     "tokens_per_task_mean": 538.8,
-     "latency_ms_per_task_mean": 94.38,
+     "total_in_tokens": 39957,
+     "total_out_tokens": 7820,
+     "total_tokens": 47777,
+     "tokens_per_run_mean": 2388.8,
+     "tokens_per_run_min": 1542,
+     "tokens_per_run_max": 3317,
+     "tokens_per_task_mean": 525.0,
+     "latency_ms_per_task_mean": 85.52,
      "searches_total": 153,
-     "cost_usd": 0.2411,
-     "quality_mean": 1.0,
+     "cost_usd": 0.2372,
+     "quality_mean": 0.9945,
      "gaps": 0,
      "reused_explanations": 9,
      "by_task": {
       "calc": {
        "n": 20,
-       "mean_in_tokens": 267.9,
-       "mean_latency_ms": 111.22,
+       "mean_in_tokens": 267.1,
+       "mean_latency_ms": 99.22,
        "quality": 1.0
       },
       "dispute-amount": {
        "n": 40,
-       "mean_in_tokens": 442.0,
-       "mean_latency_ms": 115.84,
+       "mean_in_tokens": 441.6,
+       "mean_latency_ms": 105.29,
        "quality": 1.0
       },
       "dispute-repeat": {
        "n": 6,
        "mean_in_tokens": 321.8,
-       "mean_latency_ms": 27.25,
+       "mean_latency_ms": 34.22,
        "quality": 1.0
       },
       "dispute-weight": {
        "n": 5,
-       "mean_in_tokens": 373.2,
-       "mean_latency_ms": 68.57,
+       "mean_in_tokens": 280,
+       "mean_latency_ms": 58.16,
        "quality": 1.0
       },
       "ingest": {
        "n": 20,
-       "mean_in_tokens": 718.0,
-       "mean_latency_ms": 61.2,
-       "quality": 1.0
+       "mean_in_tokens": 681,
+       "mean_latency_ms": 54.53,
+       "quality": 0.975
       }
      }
     },
-    "reduction_factor": 13.26,
-    "token_reduction_pct": 92.5,
-    "quality_delta": 0.0
+    "reduction_factor": 13.61,
+    "token_reduction_pct": 92.7,
+    "quality_delta": -0.0055
    },
    "backend": {
     "kind": "local",
@@ -121,8 +121,8 @@
      "promote": 7,
      "document": 1,
      "turn": 121,
-     "search": 87,
-     "case_open": 66,
+     "search": 82,
+     "case_open": 71,
      "artifact": 20
     }
    }
@@ -131,7 +131,7 @@
    "ledger_shifts": 60,
    "setup": {
     "memories_written": 171,
-    "seconds": 5.15
+    "seconds": 4.63
    },
    "summary": {
     "baseline": {
@@ -178,7 +178,7 @@
       "ingest": {
        "n": 20,
        "mean_in_tokens": 10207.5,
-       "mean_latency_ms": 0.04,
+       "mean_latency_ms": 0.03,
        "quality": 1.0
       }
      }
@@ -186,67 +186,67 @@
     "meko": {
      "runs": 20,
      "tasks": 91,
-     "total_in_tokens": 40104,
-     "total_out_tokens": 7501,
-     "total_tokens": 47605,
-     "tokens_per_run_mean": 2380.2,
-     "tokens_per_run_min": 1436,
-     "tokens_per_run_max": 2937,
-     "tokens_per_task_mean": 523.1,
-     "latency_ms_per_task_mean": 96.42,
-     "searches_total": 154,
-     "cost_usd": 0.2328,
-     "quality_mean": 0.978,
+     "total_in_tokens": 38525,
+     "total_out_tokens": 7536,
+     "total_tokens": 46061,
+     "tokens_per_run_mean": 2303.1,
+     "tokens_per_run_min": 1516,
+     "tokens_per_run_max": 2846,
+     "tokens_per_task_mean": 506.2,
+     "latency_ms_per_task_mean": 84.41,
+     "searches_total": 153,
+     "cost_usd": 0.2286,
+     "quality_mean": 1.0,
      "gaps": 0,
-     "reused_explanations": 8,
+     "reused_explanations": 9,
      "by_task": {
       "calc": {
        "n": 20,
-       "mean_in_tokens": 262.2,
-       "mean_latency_ms": 107.09,
-       "quality": 0.95
+       "mean_in_tokens": 266.8,
+       "mean_latency_ms": 93.58,
+       "quality": 1.0
       },
       "dispute-amount": {
        "n": 40,
-       "mean_in_tokens": 421.5,
-       "mean_latency_ms": 117.52,
-       "quality": 0.9875
+       "mean_in_tokens": 421.4,
+       "mean_latency_ms": 103.23,
+       "quality": 1.0
       },
       "dispute-repeat": {
        "n": 6,
        "mean_in_tokens": 302.7,
-       "mean_latency_ms": 27.86,
+       "mean_latency_ms": 27.3,
        "quality": 1.0
       },
       "dispute-weight": {
        "n": 5,
-       "mean_in_tokens": 335,
-       "mean_latency_ms": 90.72,
+       "mean_in_tokens": 258.6,
+       "mean_latency_ms": 60.29,
        "quality": 1.0
       },
       "ingest": {
        "n": 20,
-       "mean_in_tokens": 725.5,
-       "mean_latency_ms": 65.57,
-       "quality": 0.975
+       "mean_in_tokens": 661.2,
+       "mean_latency_ms": 60.75,
+       "quality": 1.0
       }
      }
     },
-    "reduction_factor": 18.73,
-    "token_reduction_pct": 94.7,
-    "quality_delta": -0.022
+    "reduction_factor": 19.36,
+    "token_reduction_pct": 94.8,
+    "quality_delta": 0.0
    },
    "backend": {
     "kind": "local",
     "label": "Meko local (open source, 127.0.0.1)",
     "is_mock": false,
     "calls": {
-     "memory_add": 254,
+     "memory_add": 253,
      "promote": 7,
      "document": 1,
      "turn": 151,
-     "search": 88,
-     "case_open": 66,
+     "search": 82,
+     "case_open": 71,
      "artifact": 20
     }
    }
@@ -255,7 +255,7 @@
    "ledger_shifts": 120,
    "setup": {
     "memories_written": 321,
-    "seconds": 8.83
+    "seconds": 8.49
    },
    "summary": {
     "baseline": {
@@ -268,7 +268,7 @@
      "tokens_per_run_min": 50044,
      "tokens_per_run_max": 94603,
      "tokens_per_task_mean": 14779.9,
-     "latency_ms_per_task_mean": 0.06,
+     "latency_ms_per_task_mean": 0.07,
      "searches_total": 0,
      "cost_usd": 4.1239,
      "quality_mean": 1.0,
@@ -278,13 +278,13 @@
       "calc": {
        "n": 20,
        "mean_in_tokens": 15571.5,
-       "mean_latency_ms": 0.05,
+       "mean_latency_ms": 0.06,
        "quality": 1.0
       },
       "dispute-amount": {
        "n": 40,
        "mean_in_tokens": 15768.2,
-       "mean_latency_ms": 0.07,
+       "mean_latency_ms": 0.08,
        "quality": 1.0
       },
       "dispute-repeat": {
@@ -296,13 +296,13 @@
       "dispute-weight": {
        "n": 5,
        "mean_in_tokens": 16398.4,
-       "mean_latency_ms": 0.05,
+       "mean_latency_ms": 0.06,
        "quality": 1.0
       },
       "ingest": {
        "n": 20,
        "mean_in_tokens": 15562.0,
-       "mean_latency_ms": 0.05,
+       "mean_latency_ms": 0.06,
        "quality": 1.0
       }
      }
@@ -310,55 +310,55 @@
     "meko": {
      "runs": 20,
      "tasks": 91,
-     "total_in_tokens": 40126,
-     "total_out_tokens": 7074,
-     "total_tokens": 47200,
-     "tokens_per_run_mean": 2360,
-     "tokens_per_run_min": 1491,
-     "tokens_per_run_max": 2881,
-     "tokens_per_task_mean": 518.7,
-     "latency_ms_per_task_mean": 100.63,
-     "searches_total": 154,
-     "cost_usd": 0.2265,
-     "quality_mean": 0.989,
-     "gaps": 1,
-     "reused_explanations": 8,
+     "total_in_tokens": 39160,
+     "total_out_tokens": 7143,
+     "total_tokens": 46303,
+     "tokens_per_run_mean": 2315.2,
+     "tokens_per_run_min": 1425,
+     "tokens_per_run_max": 2873,
+     "tokens_per_task_mean": 508.8,
+     "latency_ms_per_task_mean": 87.94,
+     "searches_total": 153,
+     "cost_usd": 0.2246,
+     "quality_mean": 1.0,
+     "gaps": 0,
+     "reused_explanations": 9,
      "by_task": {
       "calc": {
        "n": 20,
        "mean_in_tokens": 262.3,
-       "mean_latency_ms": 111.44,
+       "mean_latency_ms": 98.58,
        "quality": 1.0
       },
       "dispute-amount": {
        "n": 40,
-       "mean_in_tokens": 400.1,
-       "mean_latency_ms": 115.88,
+       "mean_in_tokens": 400.4,
+       "mean_latency_ms": 103.75,
        "quality": 1.0
       },
       "dispute-repeat": {
        "n": 6,
        "mean_in_tokens": 338,
-       "mean_latency_ms": 27.14,
+       "mean_latency_ms": 22.34,
        "quality": 1.0
       },
       "dispute-weight": {
        "n": 5,
-       "mean_in_tokens": 259,
-       "mean_latency_ms": 121.19,
-       "quality": 0.8
+       "mean_in_tokens": 280.2,
+       "mean_latency_ms": 57.24,
+       "quality": 1.0
       },
       "ingest": {
        "n": 20,
-       "mean_in_tokens": 777.7,
-       "mean_latency_ms": 76.24,
+       "mean_in_tokens": 723.5,
+       "mean_latency_ms": 73.04,
        "quality": 1.0
       }
      }
     },
-    "reduction_factor": 28.5,
-    "token_reduction_pct": 96.5,
-    "quality_delta": -0.011
+    "reduction_factor": 29.05,
+    "token_reduction_pct": 96.6,
+    "quality_delta": 0.0
    },
    "backend": {
     "kind": "local",
@@ -369,8 +369,8 @@
      "promote": 7,
      "document": 1,
      "turn": 211,
-     "search": 88,
-     "case_open": 66,
+     "search": 82,
+     "case_open": 71,
      "artifact": 20
     }
    }
@@ -379,7 +379,7 @@
    "ledger_shifts": 240,
    "setup": {
     "memories_written": 621,
-    "seconds": 16.07
+    "seconds": 14.66
    },
    "summary": {
     "baseline": {
@@ -426,7 +426,7 @@
       "ingest": {
        "n": 20,
        "mean_in_tokens": 27021.1,
-       "mean_latency_ms": 0.1,
+       "mean_latency_ms": 0.08,
        "quality": 1.0
       }
      }
@@ -434,53 +434,53 @@
     "meko": {
      "runs": 20,
      "tasks": 91,
-     "total_in_tokens": 41255,
+     "total_in_tokens": 42152,
      "total_out_tokens": 7215,
-     "total_tokens": 48470,
-     "tokens_per_run_mean": 2423.5,
-     "tokens_per_run_min": 1495,
-     "tokens_per_run_max": 2964,
-     "tokens_per_task_mean": 532.6,
-     "latency_ms_per_task_mean": 96.53,
+     "total_tokens": 49367,
+     "tokens_per_run_mean": 2468.3,
+     "tokens_per_run_min": 2057,
+     "tokens_per_run_max": 3011,
+     "tokens_per_task_mean": 542.5,
+     "latency_ms_per_task_mean": 90.49,
      "searches_total": 153,
-     "cost_usd": 0.232,
+     "cost_usd": 0.2347,
      "quality_mean": 1.0,
      "gaps": 0,
      "reused_explanations": 9,
      "by_task": {
       "calc": {
        "n": 20,
-       "mean_in_tokens": 268.5,
-       "mean_latency_ms": 109.05,
+       "mean_in_tokens": 269.8,
+       "mean_latency_ms": 100.4,
        "quality": 1.0
       },
       "dispute-amount": {
        "n": 40,
-       "mean_in_tokens": 402.2,
-       "mean_latency_ms": 110.93,
+       "mean_in_tokens": 401.5,
+       "mean_latency_ms": 104.43,
        "quality": 1.0
       },
       "dispute-repeat": {
        "n": 6,
        "mean_in_tokens": 342.7,
-       "mean_latency_ms": 24.49,
+       "mean_latency_ms": 31.16,
        "quality": 1.0
       },
       "dispute-weight": {
        "n": 5,
-       "mean_in_tokens": 346.4,
-       "mean_latency_ms": 97.4,
+       "mean_in_tokens": 272.8,
+       "mean_latency_ms": 66.96,
        "quality": 1.0
       },
       "ingest": {
        "n": 20,
-       "mean_in_tokens": 800.4,
-       "mean_latency_ms": 76.59,
+       "mean_in_tokens": 863.8,
+       "mean_latency_ms": 76.39,
        "quality": 1.0
       }
      }
     },
-    "reduction_factor": 47.84,
+    "reduction_factor": 46.97,
     "token_reduction_pct": 97.9,
     "quality_delta": 0.0
    },
@@ -493,8 +493,8 @@
      "promote": 7,
      "document": 1,
      "turn": 331,
-     "search": 87,
-     "case_open": 66,
+     "search": 82,
+     "case_open": 71,
      "artifact": 20
     }
    }
@@ -516,8 +516,8 @@
    "promote": 7,
    "document": 1,
    "turn": 331,
-   "search": 87,
-   "case_open": 66,
+   "search": 82,
+   "case_open": 71,
    "artifact": 20
   }
  }

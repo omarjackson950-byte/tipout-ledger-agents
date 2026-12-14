@@ -59,4 +59,7 @@ class Agent:
         """Save the decision trace into Meko (a no-op for the baseline notebook)."""
         t0 = time.perf_counter()
         self.mem.record_turn(self.name, task_input, output, reasoning, plan, case=case)
+        if usage.in_tokens or usage.out_tokens:
+            model = getattr(self.reasoner, "name", "template")
+            self.mem.report_usage(self.name, "LLM Response" if model != "template" else "Agent task (token estimate, no model call)", usage.in_tokens, usage.out_tokens, model)
         usage.latency_ms += (time.perf_counter() - t0) * 1000

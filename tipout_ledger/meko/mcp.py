@@ -18,6 +18,7 @@ import json
 import os
 import shutil
 import subprocess
+import sys
 import tempfile
 import time
 import urllib.error
@@ -56,6 +57,32 @@ def local_available(url: str = LOCAL_URL) -> bool:
         return True
     except Exception:
         return False
+
+
+_USAGE_CLIENTS: list = []
+
+
+def _register_usage_log(client) -> None:
+    """If MEKO_USAGE_LOG is set, append this process's per-tool call counts to that file at exit
+    (a local ledger so Cloud free-plan usage can be budgeted; it holds no keys or content)."""
+    path = os.environ.get("MEKO_USAGE_LOG")
+    if not path:
+        return
+    import atexit
+
+    _USAGE_CLIENTS.append(client)
+    if len(_USAGE_CLIENTS) == 1:
+        def _dump() -> None:
+            tot: dict[str, int] = {}
+            for c in _USAGE_CLIENTS:
+                for k, v in getattr(c, "tool_calls", {}).items():
+                    tot[k] = tot.get(k, 0) + v
+            try:
+                with open(path, "a") as fh:
+                    fh.write(json.dumps({"at": time.strftime("%Y-%m-%d %H:%M:%S %Z"), "url": client.url.split("//")[-1].split("/")[0], "argv": " ".join(sys.argv[1:4]), "calls": tot}) + "\n")
+            except OSError:
+                pass
+        atexit.register(_dump)
 
 
 class McpClient:
@@ -113,6 +140,9 @@ class McpClient:
         raise MekoError(f"Could not reach Meko at {self.url}: {last}")
 
     def initialize(self) -> None:
+        if not hasattr(self, "tool_calls"):
+            self.tool_calls: dict[str, int] = {}
+            _register_usage_log(self)
         self.session = None
         self._id += 1
         r = self._post({"jsonrpc": "2.0", "id": self._id, "method": "initialize", "params": {"protocolVersion": "2025-06-18", "capabilities": {}, "clientInfo": {"name": "tipout-ledger-agents", "version": "0.1.0"}}})
@@ -123,9 +153,11 @@ class McpClient:
         tl = self._post({"jsonrpc": "2.0", "id": self._id, "method": "tools/list", "params": {}})
         self.tools = {t["name"] for t in (tl or {}).get("result", {}).get("tools", [])}
 
-    def call(self, name: str, args: dict) -> Any:
+    def call(self, name: str, args: dict, _retry: int = 0) -> Any:
         if not self.session:
             self.initialize()
+        if _retry == 0:
+            self.tool_calls[name] = self.tool_calls.get(name, 0) + 1
         self._id += 1
         r = self._post({"jsonrpc": "2.0", "id": self._id, "method": "tools/call", "params": {"name": name, "arguments": args}})
         if not r:
@@ -141,6 +173,9 @@ class McpClient:
             payload = json.loads(text) if text else res.get("structuredContent")
         except json.JSONDecodeError:
             payload = text
+        if (res.get("isError") or (isinstance(payload, dict) and payload.get("error"))) and isinstance(payload, dict) and payload.get("retryable") and _retry < 3:
+            time.sleep(2.0 * (_retry + 1))  # Meko flagged it as transient (e.g. a dropped upstream connection)
+            return self.call(name, args, _retry + 1)
         if res.get("isError") or (isinstance(payload, dict) and payload.get("error")):
             err = payload if isinstance(payload, dict) else {"error": text}
             if "free_tier_limit" in json.dumps(err):
@@ -160,6 +195,9 @@ class McpContextLayer(ContextLayer):
         self._conv: dict[str, str] = {}
         self.datapack_id = ""
         self._boot = ""
+        self.last_error = ""
+        self.sync_writes = True  # wait until each case-file message is readable (Cloud takes ~5 s)
+        self._unsynced: dict[str, str] = {}
         self.client.initialize()
         self._resolve_datapack()
 
@@ -193,16 +231,31 @@ class McpContextLayer(ContextLayer):
         r = self.client.call("conversation_add_message", {
             "conversation_id": self.case_conv(case), "agent_id": CASE_OWNER, "datapack_id": self.datapack_id,
             "input": f"[{agent_id}] {task_input}"[:4000], "output": output[:8000], "reasoning": reasoning[:4000], "plan": plan,
-            "metadata": {"agent": agent_id, "case": case}})
+            "metadata": json.dumps({"agent": agent_id, "case": case})})
         # Meko answers "accepted" and stores the message asynchronously. Wait until it is readable so the
         # next agent that opens this case file sees it (read-your-writes), bounded at ~5 seconds.
         mid = r.get("message_id") if isinstance(r, dict) else None
-        if mid:
-            for _ in range(100):
+        if mid and not self.sync_writes:
+            self._unsynced[mid] = case  # bulk import: settle() waits once at the end
+        elif mid:
+            for _ in range(100 if self.kind == "local" else 40):
                 g = self.client.call("conversation_get", {"conversation_id": self.case_conv(case), "agent_id": CASE_OWNER, "datapack_id": self.datapack_id, "include_messages": True, "limit": 200})
                 if any(m.get("message_id") == mid for m in (g.get("messages", []) if isinstance(g, dict) else [])):
                     break
-                time.sleep(0.05)
+                time.sleep(0.05 if self.kind == "local" else 0.8)
+
+    def settle(self, timeout: float = 60.0) -> int:
+        """After a bulk import with sync_writes off: wait until every pending case-file message is readable."""
+        t0 = time.time()
+        while self._unsynced and time.time() - t0 < timeout:
+            for case in sorted(set(self._unsynced.values())):
+                g = self.client.call("conversation_get", {"conversation_id": self.case_conv(case), "agent_id": CASE_OWNER, "datapack_id": self.datapack_id, "include_messages": True, "limit": 200})
+                seen = {m.get("message_id") for m in (g.get("messages", []) if isinstance(g, dict) else [])}
+                for mid in [k for k, v in self._unsynced.items() if v == case and k in seen]:
+                    del self._unsynced[mid]
+            if self._unsynced:
+                time.sleep(1.0)
+        return len(self._unsynced)
 
     def open_case(self, case: str) -> list[tuple[str, str]]:
         """Exact fetch of a case file by id (conversation_get): no similarity cutoff, no ranking, ~ms."""
@@ -211,7 +264,13 @@ class McpContextLayer(ContextLayer):
         g = self.client.call("conversation_get", {"conversation_id": self.case_conv(case), "agent_id": CASE_OWNER, "datapack_id": self.datapack_id, "include_messages": True, "limit": 200})
         out: list[tuple[str, str]] = []
         for m in (g.get("messages", []) if isinstance(g, dict) else []):
-            who = (m.get("metadata") or {}).get("agent", "?")
+            md = m.get("metadata") or {}
+            if isinstance(md, str):  # Cloud takes and returns metadata as a JSON string
+                try:
+                    md = json.loads(md)
+                except json.JSONDecodeError:
+                    md = {}
+            who = md.get("agent", "?")
             for ln in str(m.get("output", "")).split("\n"):
                 if ln.strip():
                     out.append((who, ln))
@@ -241,7 +300,13 @@ class McpContextLayer(ContextLayer):
         args = self._args(agent_id, query=query, limit=limit)
         if source in ("memory", "knowledge_base"):
             args["force_source"] = source
-        r = self.client.call("context_search", args)
+        if self.kind == "cloud" and source == "knowledge_base":
+            # On Cloud, context_search drops promoted one-line policies below its distance cutoff, while the
+            # dedicated KB search returns them reranked (score ~1.0). Use it for exact policy/ruling lookup.
+            kr = self.client.call("knowledgebase_search", {"conversation_id": self.conv(agent_id), "agent_id": agent_id, "datapack_id": self.datapack_id, "query": query, "limit": limit})
+            r = {"results": {"knowledge_base": (kr.get("results", []) if isinstance(kr, dict) else [])}}
+        else:
+            r = self.client.call("context_search", args)
         res = r.get("results", {}) if isinstance(r, dict) else {}
         savings = r.get("token_savings") if isinstance(r, dict) else None
         ms = (time.perf_counter() - t0) * 1000
@@ -351,18 +416,24 @@ class McpContextLayer(ContextLayer):
         if "track_token_usage" not in self.client.tools:
             return
         try:
-            self.client.call("track_token_usage", self._args(agent_id, name=name, input_tokens=input_tokens, output_tokens=output_tokens, total_tokens=input_tokens + output_tokens, model=model))
-        except MekoError:
-            pass
+            self.client.call("track_token_usage", {"conversation_id": self.conv(agent_id), "datapack_id": self.datapack_id, "name": name, "input_tokens": input_tokens,
+                                                   "output_tokens": output_tokens, "total_tokens": input_tokens + output_tokens, "model": model})
+        except MekoError as e:
+            self.last_error = str(e)
 
     def selflearning_status(self, agent_id: str = "orchestrator") -> Optional[dict]:
         """Cloud only: how well recent searches matched and the open to-dos."""
         if "selflearning_status" not in self.client.tools:
             return None
         try:
-            return self.client.call("selflearning_status", self._args(agent_id))
-        except MekoError:
+            return self.client.call("selflearning_status", {"conversation_id": self.conv(agent_id), "datapack_id": self.datapack_id})
+        except MekoError as e:
+            self.last_error = str(e)
             return None
+
+    def selflearning(self, tool: str, **kw: Any) -> Any:
+        """Cloud only: selflearning_shortfalls / selflearning_query_log / selflearning_verify."""
+        return self.client.call(tool, {"conversation_id": self.conv("orchestrator"), "datapack_id": self.datapack_id, **kw})
 
     def metrics(self) -> Optional[dict]:
         if "datapack_metrics" not in self.client.tools:

@@ -62,6 +62,7 @@ class ContextLayer(ABC):
         self.calls: Counter[str] = Counter()
         self.listener: Optional[Listener] = None
         self.max_searches: int = 10**9
+        self.sync_writes = True
 
     def _emit(self, **ev: object) -> None:
         if self.listener:
@@ -116,6 +117,10 @@ class ContextLayer(ABC):
 
     def describe(self) -> dict:
         return {"kind": self.kind, "label": self.label, "is_mock": self.is_mock, "calls": dict(self.calls)}
+
+    def settle(self, timeout: float = 60.0) -> int:
+        """Wait for bulk-imported writes to become readable (only Meko needs this). Returns how many are still pending."""
+        return 0
 
     def close(self) -> None:
         pass

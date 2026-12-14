@@ -40,6 +40,9 @@ class Ledger:
         t0 = time.perf_counter()
         h = history_lines(world)
         n = 0
+        layer = getattr(self.mem, "layer", None)
+        if layer is not None and layer.kind == "cloud":
+            layer.sync_writes = False  # Cloud makes a written message readable after ~5 s: wait once at the end, not per shift
         # Institutional knowledge (policies, rulings, handbook) is promoted: the manager's decision to share it.
         for line in h["POLICY"] + h["RULING"]:
             self.mem.write("house-manager", line, promote=True)
@@ -59,6 +62,11 @@ class Ledger:
         for line in h["OPS"]:
             self.mem.write("ledger-import", line)
             n += 1
+        if layer is not None:
+            layer.sync_writes = True
+            left = layer.settle()
+            if left:
+                raise RuntimeError(f"{left} imported case-file messages are still not readable after 60 s; retry.")
         return {"memories_written": n, "seconds": round(time.perf_counter() - t0, 2)}
 
 
