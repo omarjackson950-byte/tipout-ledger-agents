@@ -1,0 +1,524 @@
+{
+ "generated_at": "2026-12-14 15:17:51 EST",
+ "seed": 7,
+ "runs_per_arm": 20,
+ "scales": [
+  {
+   "ledger_shifts": 30,
+   "setup": {
+    "memories_written": 96,
+    "seconds": 3.16
+   },
+   "summary": {
+    "baseline": {
+     "runs": 20,
+     "tasks": 91,
+     "total_in_tokens": 641990,
+     "total_out_tokens": 8349,
+     "total_tokens": 650339,
+     "tokens_per_run_mean": 32517.0,
+     "tokens_per_run_min": 15534,
+     "tokens_per_run_max": 56234,
+     "tokens_per_task_mean": 7146.6,
+     "latency_ms_per_task_mean": 0.03,
+     "searches_total": 0,
+     "cost_usd": 2.0512,
+     "quality_mean": 1.0,
+     "gaps": 0,
+     "reused_explanations": 9,
+     "by_task": {
+      "calc": {
+       "n": 20,
+       "mean_in_tokens": 7365.1,
+       "mean_latency_ms": 0.03,
+       "quality": 1.0
+      },
+      "dispute-amount": {
+       "n": 40,
+       "mean_in_tokens": 7600.2,
+       "mean_latency_ms": 0.04,
+       "quality": 1.0
+      },
+      "dispute-repeat": {
+       "n": 6,
+       "mean_in_tokens": 340.3,
+       "mean_latency_ms": 0.01,
+       "quality": 1.0
+      },
+      "dispute-weight": {
+       "n": 5,
+       "mean_in_tokens": 8303,
+       "mean_latency_ms": 0.03,
+       "quality": 1.0
+      },
+      "ingest": {
+       "n": 20,
+       "mean_in_tokens": 7356.2,
+       "mean_latency_ms": 0.03,
+       "quality": 1.0
+      }
+     }
+    },
+    "meko": {
+     "runs": 20,
+     "tasks": 91,
+     "total_in_tokens": 39957,
+     "total_out_tokens": 7820,
+     "total_tokens": 47777,
+     "tokens_per_run_mean": 2388.8,
+     "tokens_per_run_min": 1542,
+     "tokens_per_run_max": 3317,
+     "tokens_per_task_mean": 525.0,
+     "latency_ms_per_task_mean": 85.52,
+     "searches_total": 153,
+     "cost_usd": 0.2372,
+     "quality_mean": 0.9945,
+     "gaps": 0,
+     "reused_explanations": 9,
+     "by_task": {
+      "calc": {
+       "n": 20,
+       "mean_in_tokens": 267.1,
+       "mean_latency_ms": 99.22,
+       "quality": 1.0
+      },
+      "dispute-amount": {
+       "n": 40,
+       "mean_in_tokens": 441.6,
+       "mean_latency_ms": 105.29,
+       "quality": 1.0
+      },
+      "dispute-repeat": {
+       "n": 6,
+       "mean_in_tokens": 321.8,
+       "mean_latency_ms": 34.22,
+       "quality": 1.0
+      },
+      "dispute-weight": {
+       "n": 5,
+       "mean_in_tokens": 280,
+       "mean_latency_ms": 58.16,
+       "quality": 1.0
+      },
+      "ingest": {
+       "n": 20,
+       "mean_in_tokens": 681,
+       "mean_latency_ms": 54.53,
+       "quality": 0.975
+      }
+     }
+    },
+    "reduction_factor": 13.61,
+    "token_reduction_pct": 92.7,
+    "quality_delta": -0.0055
+   },
+   "backend": {
+    "kind": "local",
+    "label": "Meko local (open source, 127.0.0.1)",
+    "is_mock": false,
+    "calls": {
+     "memory_add": 178,
+     "promote": 7,
+     "document": 1,
+     "turn": 121,
+     "search": 82,
+     "case_open": 71,
+     "artifact": 20
+    }
+   }
+  },
+  {
+   "ledger_shifts": 60,
+   "setup": {
+    "memories_written": 171,
+    "seconds": 4.63
+   },
+   "summary": {
+    "baseline": {
+     "runs": 20,
+     "tasks": 91,
+     "total_in_tokens": 883734,
+     "total_out_tokens": 8028,
+     "total_tokens": 891762,
+     "tokens_per_run_mean": 44588.1,
+     "tokens_per_run_min": 27234,
+     "tokens_per_run_max": 70011,
+     "tokens_per_task_mean": 9799.6,
+     "latency_ms_per_task_mean": 0.04,
+     "searches_total": 0,
+     "cost_usd": 2.7716,
+     "quality_mean": 1.0,
+     "gaps": 0,
+     "reused_explanations": 9,
+     "by_task": {
+      "calc": {
+       "n": 20,
+       "mean_in_tokens": 10215.0,
+       "mean_latency_ms": 0.04,
+       "quality": 1.0
+      },
+      "dispute-amount": {
+       "n": 40,
+       "mean_in_tokens": 10442.9,
+       "mean_latency_ms": 0.05,
+       "quality": 1.0
+      },
+      "dispute-repeat": {
+       "n": 6,
+       "mean_in_tokens": 317.5,
+       "mean_latency_ms": 0.01,
+       "quality": 1.0
+      },
+      "dispute-weight": {
+       "n": 5,
+       "mean_in_tokens": 11132.4,
+       "mean_latency_ms": 0.04,
+       "quality": 1.0
+      },
+      "ingest": {
+       "n": 20,
+       "mean_in_tokens": 10207.5,
+       "mean_latency_ms": 0.03,
+       "quality": 1.0
+      }
+     }
+    },
+    "meko": {
+     "runs": 20,
+     "tasks": 91,
+     "total_in_tokens": 38525,
+     "total_out_tokens": 7536,
+     "total_tokens": 46061,
+     "tokens_per_run_mean": 2303.1,
+     "tokens_per_run_min": 1516,
+     "tokens_per_run_max": 2846,
+     "tokens_per_task_mean": 506.2,
+     "latency_ms_per_task_mean": 84.41,
+     "searches_total": 153,
+     "cost_usd": 0.2286,
+     "quality_mean": 1.0,
+     "gaps": 0,
+     "reused_explanations": 9,
+     "by_task": {
+      "calc": {
+       "n": 20,
+       "mean_in_tokens": 266.8,
+       "mean_latency_ms": 93.58,
+       "quality": 1.0
+      },
+      "dispute-amount": {
+       "n": 40,
+       "mean_in_tokens": 421.4,
+       "mean_latency_ms": 103.23,
+       "quality": 1.0
+      },
+      "dispute-repeat": {
+       "n": 6,
+       "mean_in_tokens": 302.7,
+       "mean_latency_ms": 27.3,
+       "quality": 1.0
+      },
+      "dispute-weight": {
+       "n": 5,
+       "mean_in_tokens": 258.6,
+       "mean_latency_ms": 60.29,
+       "quality": 1.0
+      },
+      "ingest": {
+       "n": 20,
+       "mean_in_tokens": 661.2,
+       "mean_latency_ms": 60.75,
+       "quality": 1.0
+      }
+     }
+    },
+    "reduction_factor": 19.36,
+    "token_reduction_pct": 94.8,
+    "quality_delta": 0.0
+   },
+   "backend": {
+    "kind": "local",
+    "label": "Meko local (open source, 127.0.0.1)",
+    "is_mock": false,
+    "calls": {
+     "memory_add": 253,
+     "promote": 7,
+     "document": 1,
+     "turn": 151,
+     "search": 82,
+     "case_open": 71,
+     "artifact": 20
+    }
+   }
+  },
+  {
+   "ledger_shifts": 120,
+   "setup": {
+    "memories_written": 321,
+    "seconds": 8.49
+   },
+   "summary": {
+    "baseline": {
+     "runs": 20,
+     "tasks": 91,
+     "total_in_tokens": 1337550,
+     "total_out_tokens": 7418,
+     "total_tokens": 1344968,
+     "tokens_per_run_mean": 67248.4,
+     "tokens_per_run_min": 50044,
+     "tokens_per_run_max": 94603,
+     "tokens_per_task_mean": 14779.9,
+     "latency_ms_per_task_mean": 0.07,
+     "searches_total": 0,
+     "cost_usd": 4.1239,
+     "quality_mean": 1.0,
+     "gaps": 0,
+     "reused_explanations": 9,
+     "by_task": {
+      "calc": {
+       "n": 20,
+       "mean_in_tokens": 15571.5,
+       "mean_latency_ms": 0.06,
+       "quality": 1.0
+      },
+      "dispute-amount": {
+       "n": 40,
+       "mean_in_tokens": 15768.2,
+       "mean_latency_ms": 0.08,
+       "quality": 1.0
+      },
+      "dispute-repeat": {
+       "n": 6,
+       "mean_in_tokens": 360.2,
+       "mean_latency_ms": 0.02,
+       "quality": 1.0
+      },
+      "dispute-weight": {
+       "n": 5,
+       "mean_in_tokens": 16398.4,
+       "mean_latency_ms": 0.06,
+       "quality": 1.0
+      },
+      "ingest": {
+       "n": 20,
+       "mean_in_tokens": 15562.0,
+       "mean_latency_ms": 0.06,
+       "quality": 1.0
+      }
+     }
+    },
+    "meko": {
+     "runs": 20,
+     "tasks": 91,
+     "total_in_tokens": 39160,
+     "total_out_tokens": 7143,
+     "total_tokens": 46303,
+     "tokens_per_run_mean": 2315.2,
+     "tokens_per_run_min": 1425,
+     "tokens_per_run_max": 2873,
+     "tokens_per_task_mean": 508.8,
+     "latency_ms_per_task_mean": 87.94,
+     "searches_total": 153,
+     "cost_usd": 0.2246,
+     "quality_mean": 1.0,
+     "gaps": 0,
+     "reused_explanations": 9,
+     "by_task": {
+      "calc": {
+       "n": 20,
+       "mean_in_tokens": 262.3,
+       "mean_latency_ms": 98.58,
+       "quality": 1.0
+      },
+      "dispute-amount": {
+       "n": 40,
+       "mean_in_tokens": 400.4,
+       "mean_latency_ms": 103.75,
+       "quality": 1.0
+      },
+      "dispute-repeat": {
+       "n": 6,
+       "mean_in_tokens": 338,
+       "mean_latency_ms": 22.34,
+       "quality": 1.0
+      },
+      "dispute-weight": {
+       "n": 5,
+       "mean_in_tokens": 280.2,
+       "mean_latency_ms": 57.24,
+       "quality": 1.0
+      },
+      "ingest": {
+       "n": 20,
+       "mean_in_tokens": 723.5,
+       "mean_latency_ms": 73.04,
+       "quality": 1.0
+      }
+     }
+    },
+    "reduction_factor": 29.05,
+    "token_reduction_pct": 96.6,
+    "quality_delta": 0.0
+   },
+   "backend": {
+    "kind": "local",
+    "label": "Meko local (open source, 127.0.0.1)",
+    "is_mock": false,
+    "calls": {
+     "memory_add": 403,
+     "promote": 7,
+     "document": 1,
+     "turn": 211,
+     "search": 82,
+     "case_open": 71,
+     "artifact": 20
+    }
+   }
+  },
+  {
+   "ledger_shifts": 240,
+   "setup": {
+    "memories_written": 621,
+    "seconds": 14.66
+   },
+   "summary": {
+    "baseline": {
+     "runs": 20,
+     "tasks": 91,
+     "total_in_tokens": 2311257,
+     "total_out_tokens": 7393,
+     "total_tokens": 2318650,
+     "tokens_per_run_mean": 115932.5,
+     "tokens_per_run_min": 95983,
+     "tokens_per_run_max": 152482,
+     "tokens_per_task_mean": 25479.7,
+     "latency_ms_per_task_mean": 0.1,
+     "searches_total": 0,
+     "cost_usd": 7.0447,
+     "quality_mean": 1.0,
+     "gaps": 0,
+     "reused_explanations": 9,
+     "by_task": {
+      "calc": {
+       "n": 20,
+       "mean_in_tokens": 27029.9,
+       "mean_latency_ms": 0.11,
+       "quality": 1.0
+      },
+      "dispute-amount": {
+       "n": 40,
+       "mean_in_tokens": 27221.1,
+       "mean_latency_ms": 0.12,
+       "quality": 1.0
+      },
+      "dispute-repeat": {
+       "n": 6,
+       "mean_in_tokens": 355.7,
+       "mean_latency_ms": 0.03,
+       "quality": 1.0
+      },
+      "dispute-weight": {
+       "n": 5,
+       "mean_in_tokens": 27851.8,
+       "mean_latency_ms": 0.09,
+       "quality": 1.0
+      },
+      "ingest": {
+       "n": 20,
+       "mean_in_tokens": 27021.1,
+       "mean_latency_ms": 0.08,
+       "quality": 1.0
+      }
+     }
+    },
+    "meko": {
+     "runs": 20,
+     "tasks": 91,
+     "total_in_tokens": 42152,
+     "total_out_tokens": 7215,
+     "total_tokens": 49367,
+     "tokens_per_run_mean": 2468.3,
+     "tokens_per_run_min": 2057,
+     "tokens_per_run_max": 3011,
+     "tokens_per_task_mean": 542.5,
+     "latency_ms_per_task_mean": 90.49,
+     "searches_total": 153,
+     "cost_usd": 0.2347,
+     "quality_mean": 1.0,
+     "gaps": 0,
+     "reused_explanations": 9,
+     "by_task": {
+      "calc": {
+       "n": 20,
+       "mean_in_tokens": 269.8,
+       "mean_latency_ms": 100.4,
+       "quality": 1.0
+      },
+      "dispute-amount": {
+       "n": 40,
+       "mean_in_tokens": 401.5,
+       "mean_latency_ms": 104.43,
+       "quality": 1.0
+      },
+      "dispute-repeat": {
+       "n": 6,
+       "mean_in_tokens": 342.7,
+       "mean_latency_ms": 31.16,
+       "quality": 1.0
+      },
+      "dispute-weight": {
+       "n": 5,
+       "mean_in_tokens": 272.8,
+       "mean_latency_ms": 66.96,
+       "quality": 1.0
+      },
+      "ingest": {
+       "n": 20,
+       "mean_in_tokens": 863.8,
+       "mean_latency_ms": 76.39,
+       "quality": 1.0
+      }
+     }
+    },
+    "reduction_factor": 46.97,
+    "token_reduction_pct": 97.9,
+    "quality_delta": 0.0
+   },
+   "backend": {
+    "kind": "local",
+    "label": "Meko local (open source, 127.0.0.1)",
+    "is_mock": false,
+    "calls": {
+     "memory_add": 703,
+     "promote": 7,
+     "document": 1,
+     "turn": 331,
+     "search": 82,
+     "case_open": 71,
+     "artifact": 20
+    }
+   }
+  }
+ ],
+ "data": "SYNTHETIC",
+ "reasoner": "template",
+ "token_counter": "chars/4 heuristic",
+ "prices_usd_per_mtok": {
+  "in": 3.0,
+  "out": 15.0
+ },
+ "backend": {
+  "kind": "local",
+  "label": "Meko local (open source, 127.0.0.1)",
+  "is_mock": false,
+  "calls": {
+   "memory_add": 703,
+   "promote": 7,
+   "document": 1,
+   "turn": 331,
+   "search": 82,
+   "case_open": 71,
+   "artifact": 20
+  }
+ }
+}

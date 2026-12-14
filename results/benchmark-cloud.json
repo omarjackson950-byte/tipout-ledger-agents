@@ -1,0 +1,204 @@
+{
+ "generated_at": "2026-12-14 14:50:41 EST",
+ "seed": 7,
+ "runs_per_arm": 12,
+ "scales": [
+  {
+   "ledger_shifts": 60,
+   "setup": {
+    "memories_written": 171,
+    "seconds": 497.47
+   },
+   "summary": {
+    "baseline": {
+     "runs": 12,
+     "tasks": 55,
+     "total_in_tokens": 453792,
+     "total_out_tokens": 4855,
+     "total_tokens": 458647,
+     "tokens_per_run_mean": 38220.6,
+     "tokens_per_run_min": 27234,
+     "tokens_per_run_max": 55616,
+     "tokens_per_task_mean": 8339.0,
+     "latency_ms_per_task_mean": 0.04,
+     "searches_total": 0,
+     "cost_usd": 1.4342,
+     "quality_mean": 1.0,
+     "gaps": 0,
+     "reused_explanations": 5,
+     "by_task": {
+      "calc": {
+       "n": 12,
+       "mean_in_tokens": 8713.2,
+       "mean_latency_ms": 0.04,
+       "quality": 1.0
+      },
+      "dispute-amount": {
+       "n": 24,
+       "mean_in_tokens": 8942.0,
+       "mean_latency_ms": 0.05,
+       "quality": 1.0
+      },
+      "dispute-repeat": {
+       "n": 4,
+       "mean_in_tokens": 315,
+       "mean_latency_ms": 0.02,
+       "quality": 1.0
+      },
+      "dispute-weight": {
+       "n": 3,
+       "mean_in_tokens": 9632.7,
+       "mean_latency_ms": 0.04,
+       "quality": 1.0
+      },
+      "ingest": {
+       "n": 12,
+       "mean_in_tokens": 8705.7,
+       "mean_latency_ms": 0.03,
+       "quality": 1.0
+      }
+     }
+    },
+    "meko": {
+     "runs": 12,
+     "tasks": 55,
+     "total_in_tokens": 25585,
+     "total_out_tokens": 4564,
+     "total_tokens": 30149,
+     "tokens_per_run_mean": 2512.4,
+     "tokens_per_run_min": 2000,
+     "tokens_per_run_max": 3029,
+     "tokens_per_task_mean": 548.2,
+     "latency_ms_per_task_mean": 14002.77,
+     "searches_total": 94,
+     "cost_usd": 0.1452,
+     "quality_mean": 1.0,
+     "gaps": 0,
+     "reused_explanations": 4,
+     "by_task": {
+      "calc": {
+       "n": 12,
+       "mean_in_tokens": 267.8,
+       "mean_latency_ms": 12927.62,
+       "quality": 1.0
+      },
+      "dispute-amount": {
+       "n": 24,
+       "mean_in_tokens": 413.7,
+       "mean_latency_ms": 15137.97,
+       "quality": 1.0
+      },
+      "dispute-repeat": {
+       "n": 4,
+       "mean_in_tokens": 298.5,
+       "mean_latency_ms": 18593.18,
+       "quality": 1.0
+      },
+      "dispute-weight": {
+       "n": 3,
+       "mean_in_tokens": 307,
+       "mean_latency_ms": 5465.42,
+       "quality": 1.0
+      },
+      "ingest": {
+       "n": 12,
+       "mean_in_tokens": 860.6,
+       "mean_latency_ms": 13411.73,
+       "quality": 1.0
+      }
+     }
+    },
+    "reduction_factor": 15.21,
+    "token_reduction_pct": 93.4,
+    "quality_delta": 0.0
+   },
+   "backend": {
+    "kind": "cloud",
+    "label": "Meko Cloud (cloud.mekodata.ai)",
+    "is_mock": false,
+    "calls": {
+     "memory_add": 222,
+     "promote": 7,
+     "document": 1,
+     "turn": 115,
+     "search": 54,
+     "case_open": 40,
+     "artifact": 12
+    },
+    "selflearning": {
+     "quality": {
+      "pct": 0,
+      "potential_pct": 100,
+      "searches": 15,
+      "high": 0
+     },
+     "open_fixes": [
+      "Add context for 15 searches that found little or nothing"
+     ]
+    },
+    "tool_calls": {
+     "conversation_create": 79,
+     "datapack_list": 1,
+     "datapack_create": 1,
+     "memory_add": 222,
+     "memory_promote": 7,
+     "knowledgebase_upload_document": 1,
+     "conversation_add_message": 115,
+     "conversation_get": 295,
+     "context_search": 15,
+     "track_token_usage": 55,
+     "knowledgebase_search": 39,
+     "artifact_put": 12,
+     "selflearning_status": 1
+    }
+   }
+  }
+ ],
+ "data": "SYNTHETIC",
+ "reasoner": "template",
+ "token_counter": "chars/4 heuristic",
+ "prices_usd_per_mtok": {
+  "in": 3.0,
+  "out": 15.0
+ },
+ "backend": {
+  "kind": "cloud",
+  "label": "Meko Cloud (cloud.mekodata.ai)",
+  "is_mock": false,
+  "calls": {
+   "memory_add": 222,
+   "promote": 7,
+   "document": 1,
+   "turn": 115,
+   "search": 54,
+   "case_open": 40,
+   "artifact": 12
+  },
+  "selflearning": {
+   "quality": {
+    "pct": 0,
+    "potential_pct": 100,
+    "searches": 15,
+    "high": 0
+   },
+   "open_fixes": [
+    "Add context for 15 searches that found little or nothing"
+   ]
+  },
+  "tool_calls": {
+   "conversation_create": 79,
+   "datapack_list": 1,
+   "datapack_create": 1,
+   "memory_add": 222,
+   "memory_promote": 7,
+   "knowledgebase_upload_document": 1,
+   "conversation_add_message": 115,
+   "conversation_get": 295,
+   "context_search": 15,
+   "track_token_usage": 55,
+   "knowledgebase_search": 39,
+   "artifact_put": 12,
+   "selflearning_status": 1
+  }
+ }
+}
