@@ -40,7 +40,11 @@ def layer():
 
 def test_roundtrip_memory_across_agents(layer):
     layer.add_memory("shift-log-agent", "STAFF Zed: usual role server; on the roster since 2026-01-05")
-    res = layer.search("dispute-explainer-agent", "STAFF usual role Zed", "memory", 3)
+    for _ in range(10):  # Meko indexes memories asynchronously
+        res = layer.search("dispute-explainer-agent", "STAFF usual role Zed", "memory", 3)
+        if any("Zed" in h.text for h in res.hits):
+            break
+        time.sleep(1)
     assert any("Zed" in h.text for h in res.hits)
     assert any(h.agent_id == "shift-log-agent" for h in res.hits)  # written by one agent, read by another
 
