@@ -44,7 +44,7 @@ curl -fsSL https://mekodata.ai/install.sh | sh      # read the script first if y
 meko status                                         # the installer starts it; MCP at http://127.0.0.1:7777/mcp
 
 # 2. this app
-git clone <this repo> && cd tipout-ledger-agents
+git clone https://github.com/omarjackson950-byte/tipout-ledger-agents && cd tipout-ledger-agents
 cp .env.example .env                                # optional; auto-detects local Meko
 python -m tipout_ledger info                        # shows which backend it will use
 python -m tipout_ledger demo                        # scripted walk-through of all three agents
