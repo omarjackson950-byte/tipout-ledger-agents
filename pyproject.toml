@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tipout-ledger-agents"
+version = "0.1.0"
+description = "Three agents share Meko memory about a restaurant's shifts, tip pools and disputes, with a token benchmark."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+tipout-ledger = "tipout_ledger.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["tipout_ledger*"]
+
+[tool.setuptools.package-data]
+tipout_ledger = ["web/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

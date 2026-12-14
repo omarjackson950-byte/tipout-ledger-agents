@@ -1,0 +1,18 @@
+{
+  "description": "Shared split vectors. Shares are largest-remainder amounts in token base units. A tie goes to the earlier index. Keep contracts/tipout/src/split.rs and web/src/lib/split.test.ts in step with this file.",
+  "cases": [
+    {"name": "three-way hundred", "pool": 100, "points": [1, 1, 1], "shares": [34, 33, 33]},
+    {"name": "three-way ten", "pool": 10, "points": [1, 1, 1], "shares": [4, 3, 3]},
+    {"name": "weights 1 2 3", "pool": 5, "points": [1, 2, 3], "shares": [1, 2, 2]},
+    {"name": "one unit", "pool": 1, "points": [1, 1, 1], "shares": [1, 0, 0]},
+    {"name": "zeros in the middle", "pool": 8, "points": [0, 1, 0, 1], "shares": [0, 4, 0, 4]},
+    {"name": "leading zero", "pool": 7, "points": [0, 1, 3], "shares": [0, 2, 5]},
+    {"name": "single", "pool": 42, "points": [1], "shares": [42]},
+    {"name": "tie goes to the earlier index", "pool": 5, "points": [2, 0, 2], "shares": [3, 0, 2]},
+    {"name": "four way two leftover", "pool": 6, "points": [1, 1, 1, 1], "shares": [2, 2, 1, 1]},
+    {"name": "ten dollars three ways", "pool": 100000000, "points": [1, 1, 1], "shares": [33333334, 33333333, 33333333]},
+    {"name": "weighted restaurant shift", "pool": 165000000, "points": [6000, 3300, 7000, 2000], "shares": [54098361, 29754098, 63114754, 18032787]},
+    {"name": "zero pool", "pool": 0, "points": [1, 2, 3], "shares": [0, 0, 0]},
+    {"name": "zero points among workers", "pool": 9, "points": [0, 0, 3], "shares": [0, 0, 9]}
+  ]
+}

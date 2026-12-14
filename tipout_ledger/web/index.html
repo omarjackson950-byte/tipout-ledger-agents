@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TipOut Ledger Agents: shared memory on Meko</title>
+<style>
+:root{--bg:#0e1116;--panel:#161b22;--panel2:#1c2330;--line:#2a3342;--text:#e6edf3;--mut:#8b98a9;--acc:#4cc38a;--warn:#e3b341;--bad:#f0616d;--a1:#6cb6ff;--a2:#c297ff;--a3:#ff9f6b;--imp:#8b98a9;--mgr:#e3b341}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{padding:18px 24px;border-bottom:1px solid var(--line);display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+h1{font-size:20px;margin:0}h1 small{display:block;font-weight:400;color:var(--mut);font-size:12.5px;margin-top:2px}
+.badge{font-size:11.5px;padding:3px 9px;border-radius:99px;border:1px solid var(--line);color:var(--mut);white-space:nowrap}
+.badge.ok{color:var(--acc);border-color:#2c6b4f}.badge.mock{color:var(--warn);border-color:#6b5a1f}.badge.syn{color:#ff9f6b;border-color:#6b3f24}
+.banner{background:#241a12;color:#ffb98a;padding:6px 24px;font-size:12px;border-bottom:1px solid #3a2a1d}
+main{padding:18px 24px;display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);gap:18px;max-width:1500px;margin:0 auto}
+@media(max-width:1000px){main{grid-template-columns:1fr}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.panel h2{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:0 0 10px}
+.agents{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:1200px){.agents{grid-template-columns:1fr}}
+.card{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:8px;border-top:3px solid var(--c)}
+.card h3{margin:0;font-size:14px;color:var(--c)}.card p{margin:0;color:var(--mut);font-size:12.5px}
+textarea,input,select{width:100%;background:#0b0f14;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px;font:12.5px ui-monospace,SFMono-Regular,Menlo,monospace}
+textarea{min-height:78px;resize:vertical}
+.row{display:flex;gap:8px}button{background:#238636;color:#fff;border:0;border-radius:8px;padding:8px 12px;font-weight:600;cursor:pointer;font-size:13px}
+button.ghost{background:transparent;border:1px solid var(--line);color:var(--text);font-weight:500}button:disabled{opacity:.5;cursor:wait}
+button.seed{background:#1f6feb}
+.result{white-space:pre-wrap;background:#0b0f14;border:1px solid var(--line);border-radius:8px;padding:10px;min-height:56px;font-size:13px}
+.meter{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center;margin-top:10px;font-size:12.5px}
+.bar{height:12px;border-radius:6px;background:#0b0f14;overflow:hidden;border:1px solid var(--line)}.bar i{display:block;height:100%}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.chip{font-size:11.5px;padding:2px 8px;border-radius:99px;background:#0b0f14;border:1px solid var(--line);color:var(--mut)}
+.chip.good{color:var(--acc);border-color:#2c6b4f}.chip.warn{color:var(--warn);border-color:#6b5a1f}
+.trace{max-height:340px;overflow:auto;font-size:12.5px}.ev{display:grid;grid-template-columns:96px 1fr;gap:8px;padding:5px 0;border-bottom:1px dashed #232c3a}
+.ev b{font-weight:600}.ev code{color:#b8c5d6;word-break:break-word}
+.a-shift-log-agent{--c:var(--a1)}.a-pool-calc-agent{--c:var(--a2)}.a-dispute-explainer-agent{--c:var(--a3)}
+.who{font-size:11px;padding:1px 7px;border-radius:99px;border:1px solid var(--c);color:var(--c);white-space:nowrap}
+.mem{padding:6px 0;border-bottom:1px dashed #232c3a;font-size:12px}.mem div{margin-top:3px;color:#c4cfdd;word-break:break-word}
+table{border-collapse:collapse;width:100%;font-size:12.5px}th,td{text-align:right;padding:5px 8px;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}th{color:var(--mut);font-weight:600}
+.muted{color:var(--mut)}.err{color:var(--bad)}
+</style>
+</head>
+<body>
+<header>
+  <h1>TipOut Ledger Agents<small>Three agents share one Meko memory about a restaurant's shifts, tip pools and disputes</small></h1>
+  <span id="b-backend" class="badge">connecting</span><span class="badge syn">SYNTHETIC DATA</span><span id="b-llm" class="badge"></span>
+</header>
+<div class="banner" id="banner"></div>
+<main>
+  <section>
+    <div class="panel" style="margin-bottom:18px">
+      <h2>1. The ledger</h2>
+      <div class="row" style="align-items:center"><button class="seed" id="seed">Import the synthetic ledger</button><span id="seedmsg" class="muted">Imports 120 shifts, policies, rulings and the handbook into Meko (policies and rulings are promoted to shared knowledge).</span></div>
+    </div>
+    <div class="agents">
+      <div class="card a-shift-log-agent"><h3>Shift-log agent</h3><p>Reads the manager's close-out note, checks who usually works which role, and writes the shift record.</p>
+        <textarea id="note" spellcheck="false" placeholder="2026-03-06 lunch | card $92.00 | cash $131.25 | Maria S 4.25, Eli BAR 3.25"></textarea>
+        <div class="row"><button class="ghost" id="ex">Fill example</button><button id="go1">Log shift</button></div></div>
+      <div class="card a-pool-calc-agent"><h3>Pool-calc agent</h3><p>Given only a date and a service, it finds the shift and the policy in force in shared memory and splits the pool.</p>
+        <input id="date" placeholder="2026-03-06"><select id="svc"><option>lunch</option><option>dinner</option></select>
+        <div class="row"><button id="go2">Split the pool</button></div></div>
+      <div class="card a-dispute-explainer-agent"><h3>Dispute explainer</h3><p>Reads what the other two wrote, plus the policy and ruling, and explains a payout. Asked twice, it reuses its answer.</p>
+        <textarea id="q" spellcheck="false" placeholder="Ana asks: why is my share for the 2026-02-12 dinner shift $63.46? I expected more."></textarea>
+        <div class="row"><button class="ghost" id="exw">Policy question</button><button id="go3">Explain</button></div></div>
+    </div>
+    <div class="panel" style="margin-top:18px"><h2>2. Result and token cost (this task)</h2>
+      <div class="result" id="result">Nothing run yet.</div>
+      <div class="meter" id="meter"></div><div class="chips" id="chips"></div></div>
+    <div class="panel" style="margin-top:18px"><h2>3. Decision trace (why the agent did that)</h2><div class="trace" id="trace"><span class="muted">Run a task to see every search, read, token count and decision.</span></div></div>
+    <div class="panel" style="margin-top:18px"><h2>4. Benchmark: same agents, with and without Meko</h2>
+      <div class="row" style="align-items:center;margin-bottom:10px"><button id="runbench">Run benchmark (10 runs per arm)</button><span id="benchmsg" class="muted"></span></div>
+      <div id="bench"></div></div>
+  </section>
+  <aside>
+    <div class="panel"><h2>Shared memory (newest first)</h2><div class="muted" style="margin-bottom:6px;font-size:12px">Every line shows which agent wrote it. Other agents read it back through Meko.</div><div id="mem" style="max-height:640px;overflow:auto"></div></div>
+    <div class="panel" style="margin-top:18px"><h2>Policies in force (shared knowledge)</h2><div id="pol" class="muted"></div></div>
+  </aside>
+</main>
+<script>
+var $=function(i){return document.getElementById(i)};var AG={'shift-log-agent':'#6cb6ff','pool-calc-agent':'#c297ff','dispute-explainer-agent':'#ff9f6b','ledger-import':'#8b98a9','house-manager':'#e3b341'};
+function esc(s){return String(s).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+function api(p,b){return fetch(p,b===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(function(r){return r.json()})}
+function who(a){var c=AG[a]||'#8b98a9';return '<span class="who" style="--c:'+c+'">'+esc(a||'?')+'</span>'}
+function fmt(n){return Number(n).toLocaleString()}
+function state(){api('/api/state').then(function(s){
+  var b=s.backend;$('b-backend').textContent=b.label;$('b-backend').className='badge '+(b.is_mock?'mock':'ok');$('b-llm').textContent='reasoner: '+s.llm+(s.llm==='template'?' (free, offline)':'');$('banner').textContent=s.banner;
+  var m='';(s.memories||[]).forEach(function(x){m+='<div class="mem">'+who(x.agent_id)+'<div>'+esc((x.text||'').slice(0,230))+'</div></div>'});$('mem').innerHTML=m||'<span class="muted">Empty. Import the ledger.</span>';
+  var p='';s.policies.forEach(function(x){p+='<div style="margin:4px 0"><b>'+x.id+'</b> from '+x.effective+': '+Object.keys(x.weights).map(function(k){return k+' '+x.weights[k]}).join(', ')+'</div>'});$('pol').innerHTML=p;
+  if(s.seeded){$('seedmsg').textContent='Ledger imported. A system without Meko would hand every agent about '+fmt(s.notebook_tokens)+' tokens of notebook on every task.';$('seed').disabled=true}
+})}
+function busy(btn,on){btn.disabled=on}
+function show(r){
+  if(r.error){$('result').innerHTML='<span class="err">'+esc(r.error)+'</span>';return}
+  $('result').textContent=r.message;
+  var withM=r.tokens_in,all=r.notebook_tokens,pct=all?Math.max(0,100*(1-withM/all)):0;
+  $('meter').innerHTML='<span>With Meko</span><div class="bar"><i style="width:'+Math.max(1,100*withM/Math.max(all,1))+'%;background:#4cc38a"></i></div><b>'+fmt(withM)+' tokens</b><span>Whole notebook</span><div class="bar"><i style="width:100%;background:#8b98a9"></i></div><b>'+fmt(all)+' tokens</b>';
+  $('chips').innerHTML='<span class="chip good">'+pct.toFixed(1)+'% fewer tokens in this prompt</span><span class="chip">'+r.searches+' Meko searches</span><span class="chip">'+r.latency_ms+' ms</span>'+(r.reused?'<span class="chip good">reused an earlier explanation</span>':'')+(r.gap?'<span class="chip warn">gap logged: needs the missing record</span>':'');
+  var t='';r.events.forEach(function(e){var d='';
+    if(e.kind==='search')d='<code>search "'+esc(e.query)+'" in '+e.source+' &rarr; '+e.n+' hits, match '+e.band+' (best '+e.best+')</code>';
+    else if(e.kind==='read')d='<code>read '+e.lines+' lines written by '+Object.keys(e.written_by).map(function(k){return who(k)+' x'+e.written_by[k]}).join(' ')+'</code>';
+    else if(e.kind==='llm')d='<code>prompt '+e.in_tokens+' tokens, answer '+e.out_tokens+' tokens'+(e.sent?' ('+e.model+')':' (offline template, nothing sent)')+'</code>';
+    else if(e.kind==='write')d='<code>wrote '+esc(e.what||'')+': '+esc((e.line||'').slice(0,170))+'</code>';
+    else if(e.kind==='decision')d='<code>decided '+esc(JSON.stringify(Object.fromEntries?Object.fromEntries(Object.entries(e).filter(function(kv){return ['seq','t','task','agent','kind'].indexOf(kv[0])<0})):{}))+'</code>';
+    else if(e.kind==='gap'||e.kind==='retry')d='<code>'+e.kind+': '+esc(e.missing||e.why||'')+'</code>';
+    else if(e.kind==='meko_open_case')d='<code>Meko case file '+e.case+' opened by id: '+e.lines+' lines in '+e.ms+' ms</code>';
+    else return;
+    t+='<div class="ev"><div>'+who(e.agent)+'</div><div><b>'+e.kind.replace('meko_','')+'</b> '+d+'</div></div>'});
+  $('trace').innerHTML=t||'<span class="muted">No events.</span>';state()}
+function run(btn,p,b){busy(btn,true);$('result').textContent='Working...';api(p,b).then(function(r){show(r);busy(btn,false)}).catch(function(e){$('result').innerHTML='<span class="err">'+esc(e)+'</span>';busy(btn,false)})}
+$('seed').onclick=function(){var b=$('seed');busy(b,true);$('seedmsg').textContent='Importing, about 10 seconds on a local Meko...';api('/api/seed',{}).then(function(){state()})};
+var ex=null;
+$('ex').onclick=function(){api('/api/example').then(function(e){ex=e;$('note').value=e.note;$('date').value=e.date;$('svc').value=e.service;$('q').value=e.question})};
+$('exw').onclick=function(){api('/api/example').then(function(e){$('q').value=e.weight_question})};
+$('go1').onclick=function(){run($('go1'),'/api/ingest',{note:$('note').value})};
+$('go2').onclick=function(){run($('go2'),'/api/calc',{date:$('date').value,service:$('svc').value})};
+$('go3').onclick=function(){run($('go3'),'/api/dispute',{question:$('q').value})};
+function renderBench(d){var r=d.live||d.saved;if(!r){$('bench').innerHTML='<span class="muted">No saved results yet. Run the benchmark.</span>';return}
+  var h='<div class="muted" style="margin-bottom:8px">Backend: <b>'+esc(r.backend.label)+'</b>'+(r.backend.is_mock?' <span class="err">(MOCK, not a Meko result)</span>':'')+'. '+r.runs_per_arm+' runs per arm. Data: '+r.data+'. Reasoner: '+r.reasoner+'.</div><table><tr><th>Ledger shifts</th><th>Arm</th><th>Tokens / run</th><th>Total tokens</th><th>Est. cost</th><th>Quality</th></tr>';
+  r.scales.forEach(function(sc){['baseline','meko'].forEach(function(a){var x=sc.summary[a];h+='<tr><td>'+sc.ledger_shifts+'</td><td>'+a+'</td><td>'+fmt(Math.round(x.tokens_per_run_mean))+'</td><td>'+fmt(x.total_tokens)+'</td><td>$'+x.cost_usd.toFixed(4)+'</td><td>'+x.quality_mean.toFixed(3)+'</td></tr>'});
+    h+='<tr><td colspan="6" style="text-align:left;color:#4cc38a">'+sc.summary.token_reduction_pct+'% fewer tokens ('+sc.summary.reduction_factor+'x), quality change '+(sc.summary.quality_delta>=0?'+':'')+sc.summary.quality_delta.toFixed(3)+'</td></tr>'});
+  $('bench').innerHTML=h+'</table>'}
+function pollBench(){api('/api/bench').then(function(d){renderBench(d);$('benchmsg').textContent=d.running?d.progress:(d.error||'');$('runbench').disabled=d.running;if(d.running)setTimeout(pollBench,1500)})}
+$('runbench').onclick=function(){api('/api/bench',{runs:10,scales:[120]}).then(function(){pollBench()})};
+state();pollBench();
+</script>
+</body>
+</html>
